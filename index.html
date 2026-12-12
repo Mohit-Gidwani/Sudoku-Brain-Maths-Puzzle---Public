@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku: Brain &amp; Maths Puzzle — Official Portal</title>
+  <meta name="description" content="Official website, privacy documentation, terms of service, and Google Play policy center for Sudoku: Brain & Maths Puzzle." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="canvas-bg">
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Sudoku: Brain & Maths Puzzle Logo" />
+        <span class="brand-title">
+          <span class="brand-name">Sudoku: Brain &amp; Maths</span>
+          <span class="brand-sub">Official App &amp; Trust Center</span>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a class="active" href="index.html">Overview</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="legal.html">Legal</a></li>
+        <li><a href="policy.html">Play Policy</a></li>
+        <li><a href="data-deletion.html">Data Deletion</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hero-logo-lockup">
+            <img class="hero-app-icon" src="assets/logo.png" alt="Sudoku App Icon" />
+            <div>
+              <span class="eyebrow"><span class="dot"></span> Android Puzzle Release</span>
+            </div>
+          </div>
+
+          <h1>Logic-first Sudoku, built for calm focus and clear privacy.</h1>
+          <p class="lead">
+            <strong>Sudoku: Brain &amp; Maths Puzzle</strong> pairs a deterministic puzzle engine
+            across 6&times;6 to 25&times;25 boards with 2,000 Journey stages, daily calendar challenges,
+            tactile feedback, and transparent on-device storage.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+            <a class="btn btn-secondary" href="policy.html">Play Store Policy Audit</a>
+            <a class="btn btn-secondary" href="data-deletion.html">Account &amp; Data Deletion</a>
+          </div>
+
+          <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+            <span class="mono">com.elevateapps.sudoku.brainmathspuzzle</span>
+            <span class="pill pill-ok">Offline-First Gameplay</span>
+            <span class="pill pill-neutral">2,000 Curated Levels</span>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="hero-card-header">
+            <strong style="font-size: 0.92rem;">Interactive Board Architecture (6&times;6 Preview)</strong>
+            <span class="pill pill-neutral">Tap or Hover</span>
+          </div>
+          <div class="sudoku-mini-board" aria-label="Sample 6x6 Sudoku board preview">
+            <div class="sudoku-cell given">6</div>
+            <div class="sudoku-cell solved">3</div>
+            <div class="sudoku-cell given box-right">5</div>
+            <div class="sudoku-cell given">2</div>
+            <div class="sudoku-cell solved">1</div>
+            <div class="sudoku-cell solved">4</div>
+
+            <div class="sudoku-cell solved box-bottom">1</div>
+            <div class="sudoku-cell given box-bottom">4</div>
+            <div class="sudoku-cell solved box-right box-bottom">2</div>
+            <div class="sudoku-cell given box-bottom">6</div>
+            <div class="sudoku-cell given box-bottom">5</div>
+            <div class="sudoku-cell solved box-bottom">3</div>
+
+            <div class="sudoku-cell given">4</div>
+            <div class="sudoku-cell solved">2</div>
+            <div class="sudoku-cell solved box-right">1</div>
+            <div class="sudoku-cell given">3</div>
+            <div class="sudoku-cell given">6</div>
+            <div class="sudoku-cell solved">5</div>
+
+            <div class="sudoku-cell solved box-bottom">3</div>
+            <div class="sudoku-cell given box-bottom">1</div>
+            <div class="sudoku-cell given box-right box-bottom">6</div>
+            <div class="sudoku-cell given box-bottom">5</div>
+            <div class="sudoku-cell solved box-bottom">4</div>
+            <div class="sudoku-cell given box-bottom">2</div>
+
+            <div class="sudoku-cell given">5</div>
+            <div class="sudoku-cell given">2</div>
+            <div class="sudoku-cell solved box-right">4</div>
+            <div class="sudoku-cell given">1</div>
+            <div class="sudoku-cell given">3</div>
+            <div class="sudoku-cell given">6</div>
+
+            <div class="sudoku-cell given">1</div>
+            <div class="sudoku-cell given">6</div>
+            <div class="sudoku-cell given box-right">3</div>
+            <div class="sudoku-cell solved">4</div>
+            <div class="sudoku-cell given">2</div>
+            <div class="sudoku-cell given">5</div>
+          </div>
+          <div class="hero-card-meta">
+            <span>Modes: Mini 6&times;6 &bull; Classic 9&times;9 &bull; up to 25&times;25</span>
+            <span>Bitmask Verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Gameplay &amp; Design Architecture</h2>
+          <p>Built from the ground up with local state persistence, deterministic logical generation, and player-friendly ergonomics.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-icon">&#9638;</div>
+            <h3>6 Board Scales (6&times;6 to 25&times;25)</h3>
+            <p>Easy starts cleanly on approachable 6-block (6&times;6) puzzles and unlocks Classic 9&times;9, Giant 12&times;12, Monster 16&times;16, Quantum 20&times;20, and Infinity 25&times;25 grids.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">&#128274;</div>
+            <h3>Local-First Storage &amp; Auto-Resume</h3>
+            <p>Active puzzles, pencil notes, streaks, stars, coins, diamonds, avatars, and themes persist directly on-device via <span class="mono">SharedPreferences</span>.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">&#128161;</div>
+            <h3>Logical Bitmask Solver</h3>
+            <p>Every generated board uses bitmask Naked Single &amp; Hidden Single verification for large sizes and backtracking uniqueness checks on standard boards.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">&#127912;</div>
+            <h3>5 Adaptive Board Themes</h3>
+            <p>Switch cleanly between Warm Cream, Pure White, Mint Sage, Dark Charcoal, and Deep Navy with independent board-number font scaling.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">&#128276;</div>
+            <h3>Respectful Local Reminders</h3>
+            <p>Daily puzzle &amp; streak alerts run strictly via local Android <span class="mono">AlarmManager</span> channels with Quiet Hours (22:00&ndash;08:00) enforcement.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">&#9878;</div>
+            <h3>Honest Offline &amp; Consent Safeguards</h3>
+            <p>Explicit opt-in Play Games sign-in, strict No-Internet safeguards for Ads and Store purchases, and zero automatic PII transmission.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Public Legal, Privacy &amp; Play Store Directory</h2>
+          <p>All documentation hosted in this standalone repository is written specifically to reflect the verified behavior of <strong>Sudoku: Brain &amp; Maths Puzzle</strong>.</p>
+        </div>
+
+        <div class="grid-3">
+          <a class="card reveal" href="privacy.html">
+            <div class="card-icon">&#128737;</div>
+            <h3>Privacy Policy</h3>
+            <p>Full disclosures covering on-device storage, AdMob, Firebase Analytics, Google Play Billing, Play Games Services, and user privacy rights.</p>
+            <span class="card-arrow">View privacy.html &rarr;</span>
+          </a>
+
+          <a class="card reveal" href="terms.html">
+            <div class="card-icon">&#128220;</div>
+            <h3>Terms of Service</h3>
+            <p>Usage license, virtual currency rules (Coins, Diamonds, No-Ads VIP), ad terms, and consumer dispute terms.</p>
+            <span class="card-arrow">View terms.html &rarr;</span>
+          </a>
+
+          <a class="card reveal" href="legal.html">
+            <div class="card-icon">&#9881;</div>
+            <h3>Legal Notice &amp; Attributions</h3>
+            <p>Publisher imprint (Elevate Apps), trademark notices, copyright contact, and complete open-source Flutter SDK licenses.</p>
+            <span class="card-arrow">View legal.html &rarr;</span>
+          </a>
+
+          <a class="card reveal" href="policy.html">
+            <div class="card-icon">&#128203;</div>
+            <h3>Play Store Data Safety &amp; Audit</h3>
+            <p>Interactive Play Console Data Safety mapping, Android permissions inventory, and live codebase compliance status vs 2025&ndash;2026 rules.</p>
+            <span class="card-arrow">View policy.html &rarr;</span>
+          </a>
+
+          <a class="card reveal" href="data-deletion.html">
+            <div class="card-icon">&#128465;</div>
+            <h3>Account &amp; Data Deletion</h3>
+            <p>Step-by-step instructions to remove local game saves, profile info, Play Games links, and request manual assistance.</p>
+            <span class="card-arrow">View data-deletion.html &rarr;</span>
+          </a>
+
+          <a class="card reveal" href="app-ads.txt">
+            <div class="card-icon">&#128196;</div>
+            <h3>Authorized Digital Sellers (app-ads.txt)</h3>
+            <p>Root-domain AdMob verification file ready for your publisher ID (<span class="mono">pub-XXXXXXXXXXXXXXXX</span>) before public rollout.</p>
+            <span class="card-arrow">Inspect app-ads.txt &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-narrow">
+        <div class="section-header reveal">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion reveal">
+          <div class="acc-item open">
+            <button class="acc-trigger" aria-expanded="true">
+              <span>Does Sudoku: Brain &amp; Maths Puzzle upload my nickname or game progress to a server?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-body">
+                <div class="acc-body-inner">
+                  No. Your optional display nickname, avatar, stars, coins, diamonds, and active game saves are stored strictly locally on your Android device using <span class="mono">SharedPreferences</span>. You can wipe them anytime inside <strong>Profile &rarr; Delete Local Data / Reset Profile</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span>Can I play the core game completely offline?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-body">
+                <div class="acc-body-inner">
+                  Yes. Every puzzle generator, hint solver, Journey level, Daily Calendar, avatar wardrobe, and local save runs offline on-device. An active internet connection is only required for watching optional rewarded video ads, completing or restoring Google Play In-App Purchases, or syncing Google Play Games Leaderboards.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span>Does the app automatically sign me into Google Play Games?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-body">
+                <div class="acc-body-inner">
+                  No. Automatic startup sign-in is explicitly disabled in the Android manifest (<span class="mono">PlayGamesInitProvider</span> removed). Sign-in occurs only if you explicitly choose to connect from the Profile screen.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="Sudoku Logo" />
+            <span class="footer-title">Sudoku: Brain &amp; Maths Puzzle</span>
+          </div>
+          <p class="footer-muted">
+            Published by <strong>Elevate Apps</strong>. Package ID: <span class="mono" style="background:#242320;color:#fff;border-color:#3a3833;">com.elevateapps.sudoku.brainmathspuzzle</span>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="legal.html">Legal Notice &amp; OSS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Play Console</h4>
+          <ul>
+            <li><a href="policy.html">Data Safety &amp; Policy Audit</a></li>
+            <li><a href="data-deletion.html">Account &amp; Data Deletion</a></li>
+            <li><a href="app-ads.txt">app-ads.txt</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Elevate Apps. All rights reserved.</span>
+        <span>Last Updated: December 12, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

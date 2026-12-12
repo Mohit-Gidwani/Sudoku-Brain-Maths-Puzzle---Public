@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Sudoku: Brain &amp; Maths Puzzle</title>
+  <meta name="description" content="Official Privacy Policy for Sudoku: Brain & Maths Puzzle detailing local storage, Google AdMob, Firebase Analytics, Google Play Billing, Play Games Services, and user privacy rights." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="canvas-bg">
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Sudoku Logo" />
+        <span class="brand-title">
+          <span class="brand-name">Sudoku: Brain &amp; Maths</span>
+          <span class="brand-sub">Official App &amp; Trust Center</span>
+        </span>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a class="active" href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="legal.html">Legal</a></li>
+        <li><a href="policy.html">Play Policy</a></li>
+        <li><a href="data-deletion.html">Data Deletion</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span> Legal Documentation</span>
+      <h1 style="margin-top: 0.9rem;">Privacy Policy</h1>
+      <div class="meta-row">
+        <span><strong>App:</strong> Sudoku: Brain &amp; Maths Puzzle</span>
+        <span><strong>Package:</strong> <span class="mono">com.elevateapps.sudoku.brainmathspuzzle</span></span>
+        <span><strong>Effective Date:</strong> December 12, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container doc-layout">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a class="active" href="#overview">1. Overview &amp; Scope</a></li>
+        <li><a href="#local-data">2. On-Device Data You Provide</a></li>
+        <li><a href="#third-party-sdks">3. Third-Party SDKs &amp; Services</a></li>
+        <li><a href="#analytics-pii">4. Analytics &amp; PII Safeguards</a></li>
+        <li><a href="#notifications">5. Local Notifications</a></li>
+        <li><a href="#children">6. Children &amp; Families Policy</a></li>
+        <li><a href="#rights">7. Your Privacy Rights (GDPR / US)</a></li>
+        <li><a href="#retention">8. Retention &amp; Deletion</a></li>
+        <li><a href="#contact">9. Contact &amp; Updates</a></li>
+      </ul>
+    </aside>
+
+    <div class="doc-content">
+      <div class="callout callout-warn reveal">
+        <strong>Developer Pre-Publication Action:</strong> Before submitting your public URL to Google Play Console, replace <span class="mono">[support@your-domain.com]</span> below with your live developer support email matching your Play Console listing.
+      </div>
+
+      <article class="doc-section reveal" id="overview">
+        <h2>1. Overview &amp; Scope</h2>
+        <p>
+          <strong>Elevate Apps</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) built
+          <strong>Sudoku: Brain &amp; Maths Puzzle</strong> as a commercial mobile application supported
+          by advertising, optional rewarded video ads, and optional in-app purchases.
+        </p>
+        <p>
+          This Privacy Policy explains transparently what information stays strictly on your device,
+          what technical telemetry and advertising identifiers are processed by trusted Google Play and
+          Firebase SDKs when you have an internet connection, and how you can control or delete your data.
+        </p>
+      </article>
+
+      <article class="doc-section reveal" id="local-data">
+        <h2>2. Data Stored Strictly On-Device</h2>
+        <p>
+          All primary gameplay state is stored locally inside Android <span class="mono">SharedPreferences</span>
+          and is never uploaded to a developer-operated backend server:
+        </p>
+        <ul>
+          <li><strong>Puzzle &amp; Progression State:</strong> Current unfinished game board, cell values, pencil notes, elapsed timer, mistakes count, unlocked Journey levels (1&ndash;2000), star ratings, Daily Calendar completions, Coins, Diamonds, streaks, and fastest solve records per difficulty.</li>
+          <li><strong>Display &amp; Audio Preferences:</strong> Selected board theme (Cream, White, Sage, Charcoal, Navy), board font scale, sound effects toggle, music toggle, vibration/haptics preference, and notification quiet-hours preference.</li>
+          <li><strong>Optional Profile Customization:</strong> Chosen avatar ID, avatar frame, and display nickname (defaults to &ldquo;Sudoku Master&rdquo;).</li>
+        </ul>
+        <div class="callout callout-ok">
+          <strong>Important Privacy Guarantee on Profile Display Name:</strong> Your chosen display nickname remains strictly on your device. Our analytics logger programmatically blocks fields containing <span class="mono">birth</span>, <span class="mono">email</span>, <span class="mono">phone</span>, <span class="mono">user_name</span>, and <span class="mono">player_name</span> from leaving your device.
+        </div>
+      </article>
+
+      <article class="doc-section reveal" id="third-party-sdks">
+        <h2>3. Third-Party SDKs &amp; Data Processing</h2>
+        <p>
+          When your device is online, the app integrates specific official Google SDKs that may process
+          technical and advertising data in accordance with Google&rsquo;s Privacy Policy:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SDK / Service</th>
+                <th>Purpose in App</th>
+                <th>Categories Processed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="SDK / Service"><strong>Google AdMob</strong><br /><span class="mono">google_mobile_ads</span></td>
+                <td data-label="Purpose in App">Displays bottom gameplay banners and optional user-initiated rewarded video ads (Extra Heart, Hint, Quests).</td>
+                <td data-label="Categories Processed">Google Advertising ID (AdID), IP address (approximate location), device model/OS, ad view &amp; reward completion events, crash/latency diagnostics.</td>
+              </tr>
+              <tr>
+                <td data-label="SDK / Service"><strong>Firebase Analytics</strong><br /><span class="mono">firebase_analytics</span></td>
+                <td data-label="Purpose in App">Measures puzzle engagement, difficulty balance, completion times, abandonment points, and app stability.</td>
+                <td data-label="Categories Processed">Firebase App Instance ID, approximate coarse location (city/region derived from IP), device/OS version, language, non-PII gameplay events.</td>
+              </tr>
+              <tr>
+                <td data-label="SDK / Service"><strong>Google Play Billing</strong><br /><span class="mono">in_app_purchase</span></td>
+                <td data-label="Purpose in App">Processes optional purchases (Coin Packs, Diamond Packs, No-Ads VIP) and restores previous non-consumable entitlements.</td>
+                <td data-label="Categories Processed">Product SKU IDs, purchase status, order receipts, Play Store account entitlement status. Financial card/UPI details are handled exclusively by Google Play.</td>
+              </tr>
+              <tr>
+                <td data-label="SDK / Service"><strong>Google Play Games v2</strong><br /><span class="mono">games_services</span></td>
+                <td data-label="Purpose in App"><em>Strictly opt-in only.</em> Connects only when you tap <strong>Connect</strong> on Profile to access global difficulty leaderboards.</td>
+                <td data-label="Categories Processed">Play Games GamerTag, Play Games Player ID, and puzzle solve times submitted to leaderboards.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Reference third-party privacy policies:
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: var(--accent);">Google Privacy &amp; Terms</a> &bull;
+          <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: var(--accent);">Google AdMob &amp; Partners</a> &bull;
+          <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: var(--accent);">Firebase Privacy &amp; Security</a>
+        </p>
+      </article>
+
+      <article class="doc-section reveal" id="analytics-pii">
+        <h2>4. Analytics Events &amp; PII Protections</h2>
+        <p>
+          Our analytics module logs strictly gameplay and UI lifecycle events such as screen views,
+          puzzle starts, mistakes, completions, abandons, rewarded ad completion counts, theme/font changes,
+          and store purchase funnels. All parameters pass through a client-side sanitization filter that
+          drops personal identifiers before dispatching to Firebase Analytics.
+        </p>
+      </article>
+
+      <article class="doc-section reveal" id="notifications">
+        <h2>5. Local Device Notifications</h2>
+        <p>
+          Daily puzzle, streak reminder, 24-hour Gift Box, and comeback alerts are scheduled
+          <strong>locally on your Android device</strong> via Android&rsquo;s <span class="mono">AlarmManager</span> and
+          <span class="mono">BootRescheduleReceiver</span> (restoring schedules cleanly after reboot, timezone change, or app update).
+          On Android 13+, notifications require your explicit <span class="mono">POST_NOTIFICATIONS</span> permission and can be disabled anytime in app Settings or Android System Settings.
+        </p>
+      </article>
+
+      <article class="doc-section reveal" id="children">
+        <h2>6. Children &amp; Families Policy</h2>
+        <p>
+          <strong>Sudoku: Brain &amp; Maths Puzzle</strong> is designed for general casual puzzle audiences aged 13 and above
+          (unless explicitly enrolled in Google Play&rsquo;s Designed for Families program with child-directed ad tagging).
+          We do not knowingly collect personal identifying information from children under age 13 (or applicable regional age of digital consent) onto external servers.
+          If you are a parent or guardian and believe a minor has submitted personal details via third-party platform services, please contact us immediately at <span class="mono">[support@your-domain.com]</span>.
+        </p>
+      </article>
+
+      <article class="doc-section reveal" id="rights">
+        <h2>7. Your Privacy Rights (EEA, UK, Switzerland &amp; US States)</h2>
+        <p>Depending on your region (including GDPR, UK GDPR, and US state privacy laws such as CCPA/CPRA), you may exercise the following controls:</p>
+        <ul>
+          <li><strong>Ad Personalization Control (UMP):</strong> In EEA, UK, Switzerland, and applicable regulated regions, Google&rsquo;s User Messaging Platform (UMP) consent prompt lets you choose personalized or non-personalized ads, and you can revisit <em>Settings &rarr; Manage Ad Privacy Choices</em> anytime, or reset your Android Advertising ID under <em>Settings &rarr; Privacy / Google &rarr; Ads</em>.</li>
+          <li><strong>Analytics Opt-Out:</strong> Gameplay analytics begins unchecked during onboarding and can be toggled ON or OFF anytime under <em>Settings &rarr; Gameplay Analytics</em>.</li>
+          <li><strong>Notification Control:</strong> Disable notifications or Quiet Hours overrides in the app Settings sheet or Android App Info.</li>
+          <li><strong>Play Games Opt-Out:</strong> Disconnect Play Games anytime inside <em>Profile &rarr; Google Play Games &rarr; Disconnect</em>.</li>
+          <li><strong>Access &amp; Erasure:</strong> Request deletion of local or Google-linked game data as described on our <a href="data-deletion.html" style="text-decoration: underline; color: var(--accent);">Data Deletion Guide</a>.</li>
+        </ul>
+      </article>
+
+      <article class="doc-section reveal" id="retention">
+        <h2>8. Data Retention &amp; Deletion</h2>
+        <p>
+          Local save data persists on your phone until you clear app storage or uninstall the game.
+          Firebase Analytics retention follows our Google Analytics property configuration (standard 2-to-14 month aggregate retention).
+          Google Play billing records are retained by Google as required by tax, accounting, and fraud-prevention laws.
+        </p>
+      </article>
+
+      <article class="doc-section reveal" id="contact">
+        <h2>9. Contact Us &amp; Policy Updates</h2>
+        <p>
+          We may update this Privacy Policy as we ship new features or align with updated Google Play regulations.
+          Material revisions will update the &ldquo;Effective Date&rdquo; above and remain publicly accessible at this URL.
+        </p>
+        <div class="callout">
+          <strong>Privacy Contact &amp; Developer Support:</strong><br />
+          Publisher: <strong>Elevate Apps</strong><br />
+          Email: <span class="mono">[support@your-domain.com]</span><br />
+          Support &amp; Deletion Portal: <a href="data-deletion.html" style="text-decoration: underline; color: var(--accent);">data-deletion.html</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; 2026 Elevate Apps &bull; Sudoku: Brain &amp; Maths Puzzle</span>
+        <nav class="footer-inline-nav" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="terms.html">Terms</a>
+          <a href="legal.html">Legal</a>
+          <a href="policy.html">Play Policy</a>
+          <a href="data-deletion.html">Data Deletion</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

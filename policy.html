@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Store Policy, Data Safety &amp; Audit — Sudoku: Brain &amp; Maths Puzzle</title>
+  <meta name="description" content="Google Play Store Data Safety matrix, Android permissions justification, and 2025-2026 compliance evaluation for Sudoku: Brain & Maths Puzzle." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="canvas-bg">
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Sudoku Logo" />
+        <span class="brand-title">
+          <span class="brand-name">Sudoku: Brain &amp; Maths</span>
+          <span class="brand-sub">Official App &amp; Trust Center</span>
+        </span>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="legal.html">Legal</a></li>
+        <li><a class="active" href="policy.html">Play Policy</a></li>
+        <li><a href="data-deletion.html">Data Deletion</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span> Google Play 2025&ndash;2026 Compliance Matrix</span>
+      <h1 style="margin-top: 0.9rem;">Play Store Policy &amp; Data Safety Center</h1>
+      <p class="lead" style="margin-top: 0.7rem;">
+        Transparent mapping between our actual Android application code (<span class="mono">lib/</span> &amp; <span class="mono">android/</span>)
+        and Google Play&rsquo;s 2025&ndash;2026 Data Safety, Ads, Permissions, Target API, and Account Deletion requirements.
+      </p>
+    </div>
+  </section>
+
+  <div class="container doc-layout">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-title">Compliance Index</div>
+      <ul class="toc-list">
+        <li><a class="active" href="#data-safety">1. Play Data Safety Matrix</a></li>
+        <li><a href="#permissions">2. Android Permissions Audit</a></li>
+        <li><a href="#code-audit">3. Codebase Policy Re-Evaluation</a></li>
+        <li><a href="#checklist">4. Launch Blockers Before Upload</a></li>
+      </ul>
+    </aside>
+
+    <div class="doc-content">
+      <article class="doc-section reveal" id="data-safety">
+        <h2>1. Google Play Data Safety Declarations (Actual SDK Behavior)</h2>
+        <p>
+          Because the app bundles <span class="mono">google_mobile_ads</span>, <span class="mono">firebase_analytics</span>,
+          <span class="mono">in_app_purchase</span>, and optional <span class="mono">games_services</span>, your Play Console
+          <strong>Data Safety Form</strong> must accurately declare SDK-level collection below:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Type</th>
+                <th>Collected / Shared</th>
+                <th>Source in Code</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Data Type"><strong>App Activity</strong> (In-app gameplay events, screen views)</td>
+                <td data-label="Collected / Shared"><span class="pill pill-neutral">Collected (SDK)</span></td>
+                <td data-label="Source in Code"><span class="mono">AnalyticsService</span> (<span class="mono">firebase_analytics</span>) &amp; <span class="mono">AdService</span></td>
+                <td data-label="Purpose">Analytics, difficulty balance, ad performance</td>
+              </tr>
+              <tr>
+                <td data-label="Data Type"><strong>Device or Other IDs</strong> (Advertising ID, App Instance ID)</td>
+                <td data-label="Collected / Shared"><span class="pill pill-warn">Collected &amp; Shared</span></td>
+                <td data-label="Source in Code"><span class="mono">google_mobile_ads</span> &amp; <span class="mono">firebase_analytics</span></td>
+                <td data-label="Purpose">Advertising, frequency capping, analytics, fraud prevention</td>
+              </tr>
+              <tr>
+                <td data-label="Data Type"><strong>Approximate Location</strong> (IP-derived Country / City)</td>
+                <td data-label="Collected / Shared"><span class="pill pill-neutral">Collected (SDK)</span></td>
+                <td data-label="Source in Code">Automatic via Firebase Analytics &amp; AdMob network requests</td>
+                <td data-label="Purpose">Analytics geo breakdown, regional ad compliance</td>
+              </tr>
+              <tr>
+                <td data-label="Data Type"><strong>Purchase History</strong></td>
+                <td data-label="Collected / Shared"><span class="pill pill-neutral">Collected (Billing)</span></td>
+                <td data-label="Source in Code"><span class="mono">InAppPurchaseService</span> (<span class="mono">in_app_purchase</span>)</td>
+                <td data-label="Purpose">Deliver &amp; restore No-Ads VIP, Coins, and Diamonds</td>
+              </tr>
+              <tr>
+                <td data-label="Data Type"><strong>Play Games IDs / Scores</strong> (Opt-In)</td>
+                <td data-label="Collected / Shared"><span class="pill pill-neutral">Optional / User Action</span></td>
+                <td data-label="Source in Code"><span class="mono">PlayGamesService</span> (<span class="mono">games_services</span>)</td>
+                <td data-label="Purpose">Leaderboard ranking (only when user taps Connect)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="doc-section reveal" id="permissions">
+        <h2>2. Verified Android Manifest Permissions</h2>
+        <p>Exact inventory inspected from <span class="mono">android/app/src/main/AndroidManifest.xml</span>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Required For</th>
+                <th>Play Store Policy Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Permission"><span class="mono">INTERNET</span></td>
+                <td data-label="Required For">AdMob test/live ads, Play Billing, Firebase Analytics, optional Play Games</td>
+                <td data-label="Play Store Policy Status"><span class="pill pill-ok">Standard Normal Permission</span></td>
+              </tr>
+              <tr>
+                <td data-label="Permission"><span class="mono">ACCESS_NETWORK_STATE</span></td>
+                <td data-label="Required For">Instant offline detection via <span class="mono">ConnectivityManager</span> before Ads/IAP</td>
+                <td data-label="Play Store Policy Status"><span class="pill pill-ok">Standard Normal Permission</span></td>
+              </tr>
+              <tr>
+                <td data-label="Permission"><span class="mono">VIBRATE</span></td>
+                <td data-label="Required For">Tactile haptic feedback when making puzzle mistakes (user toggleable)</td>
+                <td data-label="Play Store Policy Status"><span class="pill pill-ok">Standard Normal Permission</span></td>
+              </tr>
+              <tr>
+                <td data-label="Permission"><span class="mono">POST_NOTIFICATIONS</span></td>
+                <td data-label="Required For">Android 13+ local puzzle/reward reminders (opt-in)</td>
+                <td data-label="Play Store Policy Status"><span class="pill pill-ok">Runtime Requested Properly</span></td>
+              </tr>
+              <tr>
+                <td data-label="Permission"><span class="mono">RECEIVE_BOOT_COMPLETED</span></td>
+                <td data-label="Required For">Reschedule local reminders cleanly via <span class="mono">BootRescheduleReceiver</span></td>
+                <td data-label="Play Store Policy Status"><span class="pill pill-ok">Compliant (No Exact Alarm Abuse)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-ok">
+          <strong>Least-Privilege Verification:</strong> The app does <strong>NOT</strong> request <span class="mono">ACCESS_FINE_LOCATION</span>, <span class="mono">CAMERA</span>, <span class="mono">READ_CONTACTS</span>, <span class="mono">READ_EXTERNAL_STORAGE</span>, or <span class="mono">USE_EXACT_ALARM</span> / <span class="mono">SCHEDULE_EXACT_ALARM</span>.
+        </div>
+      </article>
+
+      <article class="doc-section reveal" id="code-audit">
+        <h2>3. 2025&ndash;2026 Play Policy Re-Evaluation of Current Codebase</h2>
+        <p>Filter checks by current compliance state inside this project:</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-filter="all">All Findings (7)</button>
+          <button class="tab-btn" data-filter="action">Action Required (2)</button>
+          <button class="tab-btn" data-filter="passed">Verified Compliant (5)</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="callout callout-warn" data-category="action">
+            <span class="pill pill-warn" style="margin-bottom: 0.45rem;">Action Required &bull; In-App Live URLs</span><br />
+            <strong>Host &amp; Paste Live URLs in <span class="mono">WelcomeTermsScreen</span>:</strong>
+            <span class="mono">welcome_terms_screen.dart</span> now includes explicit unchecked consent ticks and accurate AdMob/Firebase disclosures,
+            but still defines placeholder constants <span class="mono">https://example.com/terms</span> and <span class="mono">https://example.com/privacy</span> until you host this repo.
+          </div>
+
+          <div class="callout callout-warn" data-category="action">
+            <span class="pill pill-warn" style="margin-bottom: 0.45rem;">Action Required &bull; Release Signing &amp; Production IDs</span><br />
+            <strong>Production IDs &amp; Release Keystore:</strong>
+            <span class="mono">build.gradle.kts</span> currently signs <span class="mono">release</span> with debug keys, <span class="mono">AdService</span> &amp; <span class="mono">AndroidManifest.xml</span> use Google test AdMob IDs, and <span class="mono">ids.xml</span> / <span class="mono">PlayGamesService</span> still contain <span class="mono">000000000000</span> and template leaderboard IDs.
+          </div>
+
+          <div class="callout callout-ok" data-category="passed">
+            <span class="pill pill-ok" style="margin-bottom: 0.45rem;">Compliant &bull; EU User Consent (UMP) &amp; Unchecked Ticks</span><br />
+            <strong>Google AdMob UMP &amp; Explicit Opt-In Onboarding:</strong>
+            <span class="mono">WelcomeTermsScreen</span> starts with both required Terms/Privacy and optional Analytics checkboxes unchecked, defers <span class="mono">MobileAds</span> / <span class="mono">FirebaseAnalytics</span> until explicit acceptance, and <span class="mono">AdService</span> runs Google UMP (<span class="mono">ConsentInformation</span> + <span class="mono">ConsentForm</span>) with a Settings <em>Manage Ad Privacy Choices</em> entry point.
+          </div>
+
+          <div class="callout callout-ok" data-category="passed">
+            <span class="pill pill-ok" style="margin-bottom: 0.45rem;">Compliant &bull; Account &amp; Data Deletion In-App Path</span><br />
+            <strong>In-App Full Reset / Delete Option:</strong>
+            Play Games disconnect exists, <span class="mono">Profile &rarr; Delete Local Data / Reset Profile</span> permanently clears local nickname, avatar, progression, stats, and saves via <span class="mono">DataResetService</span>, and this repo hosts the public <span class="mono">data-deletion.html</span> guide.
+          </div>
+
+          <div class="callout callout-ok" data-category="passed">
+            <span class="pill pill-ok" style="margin-bottom: 0.45rem;">Compliant &bull; No Silent Auto-Login</span><br />
+            <strong>Google Play Games Consent &amp; Manifest Cleanup:</strong>
+            <span class="mono">PlayGamesInitProvider</span> is removed in <span class="mono">AndroidManifest.xml</span> and demo mode auto-login is purged, satisfying Play Games user consent rules.
+          </div>
+
+          <div class="callout callout-ok" data-category="passed">
+            <span class="pill pill-ok" style="margin-bottom: 0.45rem;">Compliant &bull; Release IAP Fail-Closed &amp; Offline Guards</span><br />
+            <strong>Release Billing &amp; Connectivity Checks:</strong>
+            Debug sandbox billing simulation is gated strictly behind <span class="mono">kDebugMode</span>, duplicate <span class="mono">no_ads</span> gem credits are blocked, and offline ads/purchases trigger an honest <em>Oops! No Internet Connection</em> popup.
+          </div>
+
+          <div class="callout callout-ok" data-category="passed">
+            <span class="pill pill-ok" style="margin-bottom: 0.45rem;">Compliant &bull; Exact Target API &amp; Notifications</span><br />
+            <strong>Local Notification Ethics &amp; API Usage:</strong>
+            Uses <span class="mono">setAndAllowWhileIdle</span> (no restricted <span class="mono">USE_EXACT_ALARM</span>), enforces quiet hours (22:00&ndash;08:00), and uses truthful non-deceptive reminders. Verify <span class="mono">flutter.targetSdkVersion</span> meets Android 15 (API 35) / Android 16 (API 36 after Aug 31, 2026).
+          </div>
+        </div>
+      </article>
+
+      <article class="doc-section reveal" id="checklist">
+        <h2>4. Pre-Upload Verification Checklist</h2>
+        <ol>
+          <li>Deploy this <span class="mono">Sudoku Public</span> folder to a public HTTPS URL (e.g., GitHub Pages) and update <span class="mono">privacyUrl</span> / <span class="mono">termsUrl</span> inside <span class="mono">WelcomeTermsScreen</span>.</li>
+          <li>Configure your European / UK GDPR Privacy &amp; Messaging form inside the Google AdMob console so UMP serves your app&rsquo;s live form.</li>
+          <li>Verify <span class="mono">targetSdk</span> resolves to API 35+ (API 36 before August 31, 2026) and configure a real upload/release keystore.</li>
+          <li>Swap Test AdMob IDs &amp; Play Games template IDs for live Console IDs and populate <span class="mono">app-ads.txt</span>.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; 2026 Elevate Apps &bull; Sudoku: Brain &amp; Maths Puzzle</span>
+        <nav class="footer-inline-nav" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="legal.html">Legal</a>
+          <a href="data-deletion.html">Data Deletion</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
